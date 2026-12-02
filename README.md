@@ -23,12 +23,13 @@ npm run build && npm start   # production
 3. Add the values to the root `.env.local` file:
    ```env
    NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_ID.supabase.co
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_PUBLIC_ANON_OR_PUBLISHABLE_KEY
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLIC_PUBLISHABLE_KEY
    ```
+   Existing deployments using `NEXT_PUBLIC_SUPABASE_ANON_KEY` continue to work.
 4. Ensure Realtime is enabled for your Supabase project. The counter uses a public Realtime Presence channel and needs no database table, SQL migration, or custom domain.
 5. Restart the dev server after changing `.env.local`, then open the site in multiple browser profiles/devices to verify the count. Tabs in the same browser share one anonymous session ID and count as one user.
 
-For a Vercel deployment, set both environment variables in the Vercel project's **Settings → Environment Variables** and redeploy. `NEXT_PUBLIC_SUPABASE_URL` must be the actual project URL (for example, `https://your-project.supabase.co`), not blank or a placeholder; the public anon/publishable key must also be set. These values are required for the browser to connect to Realtime.
+For a Vercel deployment, set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in the Vercel project's **Settings → Environment Variables** and redeploy. `NEXT_PUBLIC_SUPABASE_URL` must be the actual project URL (for example, `https://your-project.supabase.co`), not blank or a placeholder. These values are required for the browser to connect to Realtime.
 
 The connection status appears in the header. If Supabase is not configured or Realtime cannot connect, the counter reports that it is unavailable instead of showing a fabricated count. Presence disappears when a client disconnects; Supabase Realtime handles heartbeat timeouts for abruptly closed browsers or lost connections.
 
@@ -36,5 +37,5 @@ The connection status appears in the header. If Supabase is not configured or Re
 
 1. Push the project to a GitHub repository. `.env.local` is ignored and must not be committed.
 2. In Vercel, choose **Add New → Project**, import the repository, and keep the detected Next.js settings.
-3. In the project’s **Settings → Environment Variables**, add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` with the same public values as `.env.local`. Select **Production**, **Preview**, and **Development** as needed.
+3. In the project’s **Settings → Environment Variables**, add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` with the same public values as `.env.local`. Select **Production**, **Preview**, and **Development** as needed.
 4. Deploy or redeploy the project. The counter works on the default `*.vercel.app` address; no custom domain or URL allowlist is required.
