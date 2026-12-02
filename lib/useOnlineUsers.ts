@@ -9,6 +9,15 @@ type OnlineUsersState = { count: number; status: OnlineStatus; error: string | n
 const SESSION_KEY = "office-time-tracker-online-session";
 const CHANNEL_NAME = "online-users";
 
+function isHttpUrl(value: string) {
+  try {
+    const url = new URL(value);
+    return (url.protocol === "http:" || url.protocol === "https:") && Boolean(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
 function getSessionId() {
   const getOrCreate = () => {
     const saved = window.localStorage.getItem(SESSION_KEY);
@@ -33,13 +42,21 @@ export function useOnlineUsers(): OnlineUsersState {
   });
 
   useEffect(() => {
-    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
     if (!url || !key) {
       setState({
         count: 0,
         status: "error",
         error: "Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to enable the online counter.",
+      });
+      return;
+    }
+    if (!isHttpUrl(url)) {
+      setState({
+        count: 0,
+        status: "error",
+        error: "NEXT_PUBLIC_SUPABASE_URL must be a valid HTTP or HTTPS Supabase project URL.",
       });
       return;
     }

@@ -28,6 +28,8 @@ npm run build && npm start   # production
 4. Ensure Realtime is enabled for your Supabase project. The counter uses a public Realtime Presence channel and needs no database table, SQL migration, or custom domain.
 5. Restart the dev server after changing `.env.local`, then open the site in multiple browser profiles/devices to verify the count. Tabs in the same browser share one anonymous session ID and count as one user.
 
+For a Vercel deployment, set both environment variables in the Vercel project's **Settings → Environment Variables** and redeploy. `NEXT_PUBLIC_SUPABASE_URL` must be the actual project URL (for example, `https://your-project.supabase.co`), not blank or a placeholder; the public anon/publishable key must also be set. These values are required for the browser to connect to Realtime.
+
 The connection status appears in the header. If Supabase is not configured or Realtime cannot connect, the counter reports that it is unavailable instead of showing a fabricated count. Presence disappears when a client disconnects; Supabase Realtime handles heartbeat timeouts for abruptly closed browsers or lost connections.
 
 ## Deploy to Vercel
